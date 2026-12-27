@@ -1,0 +1,310 @@
+{
+  "verified_at_utc": "2026-12-27T13:32:23.539Z",
+  "node_version": "v26.13.1",
+  "platform": "win32-x64",
+  "pack_root": "b3-playtest-review-casual-hexpulse-expert-16743",
+  "checks": {
+    "repro": {
+      "passed": true,
+      "v1_0_0_bugs_reproduced": "12/12",
+      "v1_1_0_bugs_fixed": "12/12",
+      "v1_1_0_scenes_solvable_3star": "10/10",
+      "bug_results": [
+        {
+          "record_id": "BUG-01",
+          "scene_id": "scene_04",
+          "severity": "P0",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-02",
+          "scene_id": "scene_01",
+          "severity": "P1",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-03",
+          "scene_id": "scene_02",
+          "severity": "P0",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-04",
+          "scene_id": "scene_03",
+          "severity": "P1",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-05",
+          "scene_id": "scene_01",
+          "severity": "P0",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-06",
+          "scene_id": "scene_05",
+          "severity": "P1",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-07",
+          "scene_id": "scene_06",
+          "severity": "P1",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-08",
+          "scene_id": "scene_07",
+          "severity": "P2",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-09",
+          "scene_id": "scene_08",
+          "severity": "P1",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-10",
+          "scene_id": "scene_09",
+          "severity": "P2",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-11",
+          "scene_id": "scene_10",
+          "severity": "P0",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        },
+        {
+          "record_id": "BUG-12",
+          "scene_id": "scene_10",
+          "severity": "P2",
+          "v1_0_0_reproduced": true,
+          "v1_1_0_fixed": true,
+          "passed": true,
+          "detail_v1_0_0": "matched actual_state defect",
+          "detail_v1_1_0": "matched expected_state fix"
+        }
+      ],
+      "level_solvability": [
+        {
+          "scene_id": "scene_01",
+          "status": "won",
+          "moves": 2,
+          "par": 2,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_02",
+          "status": "won",
+          "moves": 1,
+          "par": 1,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_03",
+          "status": "won",
+          "moves": 1,
+          "par": 2,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_04",
+          "status": "won",
+          "moves": 1,
+          "par": 2,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_05",
+          "status": "won",
+          "moves": 1,
+          "par": 3,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_06",
+          "status": "won",
+          "moves": 2,
+          "par": 3,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_07",
+          "status": "won",
+          "moves": 2,
+          "par": 3,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_08",
+          "status": "won",
+          "moves": 3,
+          "par": 3,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_09",
+          "status": "won",
+          "moves": 3,
+          "par": 3,
+          "stars": 3,
+          "passed": true
+        },
+        {
+          "scene_id": "scene_10",
+          "status": "won",
+          "moves": 2,
+          "par": 4,
+          "stars": 3,
+          "passed": true
+        }
+      ]
+    },
+    "schema": {
+      "passed": true,
+      "missing_files": 0,
+      "missing_file_list": [],
+      "total_records": 39,
+      "valid_records": "39/39",
+      "breakdown": {
+        "evaluations": 12,
+        "issues": 15,
+        "bug_reports": 12
+      },
+      "scene_reference_hit_rate": "100%",
+      "errors": []
+    },
+    "compliance": {
+      "passed": true,
+      "external_urls": 0,
+      "pii_matches": 0,
+      "external_url_hits": [],
+      "pii_hits": []
+    },
+    "chromium_browser_runtime": {
+      "passed": true,
+      "browser_engine": "Chromium (via Tabbit Playwright)",
+      "builds": {
+        "v1.0.0": {
+          "entry": "04_verification_anchor/builds/v1.0.0/index.html",
+          "console_errors": 0,
+          "page_errors": 0,
+          "http_4xx_5xx": 0,
+          "canvas": {
+            "height": 540,
+            "nonZeroAlphaPixels": 130876,
+            "width": 760
+          },
+          "live_ui_checks": {
+            "bug01_scene04_banner": "警告：双磁极冲突触发死锁（loopGuardTripped=true）！",
+            "bug01_scene04_pulse_hud_status": "deadlocked",
+            "bug02_scene01_undo_hud_moves": "-1 / 2",
+            "bug11_scene10_pulse_state": {
+              "barrierBreached": true,
+              "c1": {
+                "id": "C1",
+                "polarity": "IRON",
+                "q": 1,
+                "r": -1
+              }
+            }
+          },
+          "screenshots": [
+            "04_verification_anchor/screenshots/v1.0.0_scene04_deadlock.png",
+            "04_verification_anchor/screenshots/v1.0.0_scene10_barrier_breach.png"
+          ]
+        },
+        "v1.1.0": {
+          "entry": "04_verification_anchor/builds/v1.1.0/index.html",
+          "console_errors": 0,
+          "page_errors": 0,
+          "http_4xx_5xx": 0,
+          "canvas": {
+            "height": 540,
+            "nonZeroAlphaPixels": 130876,
+            "width": 760
+          },
+          "live_ui_checks": {
+            "bug01_scene04_banner": "v1.1.0 修复版 · 选中 C1 · 撤回栈深度 1。",
+            "bug01_scene04_pulse_hud_status": "playing",
+            "bug02_scene01_undo_hud_moves": "0 / 2",
+            "bug11_scene10_pulse_state": {
+              "barrierBreached": false,
+              "c1": {
+                "id": "C1",
+                "polarity": "IRON",
+                "q": 0,
+                "r": 0
+              }
+            }
+          },
+          "screenshots": [
+            "04_verification_anchor/screenshots/v1.1.0_scene04_fixed.png",
+            "04_verification_anchor/screenshots/v1.1.0_scene10_fixed.png"
+          ]
+        }
+      },
+      "screenshot_bytes": {
+        "v1.0.0_scene04_deadlock.png": 90388,
+        "v1.0.0_scene10_barrier_breach.png": 119410,
+        "v1.1.0_scene04_fixed.png": 91993,
+        "v1.1.0_scene10_fixed.png": 126651
+      }
+    }
+  },
+  "overall_passed": true
+}

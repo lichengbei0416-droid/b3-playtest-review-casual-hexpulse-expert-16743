@@ -1,0 +1,275 @@
+{
+  "game_title": "HexPulse 磁力六边工坊",
+  "game_slug": "hexpulse-magnetic-workshop",
+  "grid_type": "axial_hex",
+  "builds": ["v1.0.0", "v1.1.0"],
+  "total_scenes": 10,
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "title": "极性初识 · 单核入槽",
+      "difficulty_tier": "tutorial",
+      "level_seed": "HX-01-4102",
+      "grid_radius": 2,
+      "par_moves": 2,
+      "mechanics": ["manual_slide", "goal_slot", "undo_control"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": -1, "r": 0, "polarity": "IRON" }
+      ],
+      "magnets": [],
+      "goals": [
+        { "q": 1, "r": 0, "requiredPolarity": "ANY" }
+      ],
+      "switches": [],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" }
+      ]
+    },
+    {
+      "scene_id": "scene_02",
+      "title": "单极牵引 · 脉冲入门",
+      "difficulty_tier": "tutorial",
+      "level_seed": "HX-02-4187",
+      "grid_radius": 2,
+      "par_moves": 1,
+      "mechanics": ["magnetic_pulse", "goal_slot", "win_transition"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": 0, "r": 0, "polarity": "IRON" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": 2, "r": 0, "polarity": "N", "active": true }
+      ],
+      "goals": [
+        { "q": 1, "r": 0, "requiredPolarity": "ANY" }
+      ],
+      "switches": [],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "pulse", "magnetId": "M1" }
+      ]
+    },
+    {
+      "scene_id": "scene_03",
+      "title": "折角导轨 · 视口适配",
+      "difficulty_tier": "early",
+      "level_seed": "HX-03-4231",
+      "grid_radius": 2,
+      "par_moves": 2,
+      "mechanics": ["manual_slide", "diagonal_hex", "responsive_hit_test"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": 0, "r": 0, "polarity": "N" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": -2, "r": 1, "polarity": "S", "active": true }
+      ],
+      "goals": [
+        { "q": 1, "r": -1, "requiredPolarity": "N" }
+      ],
+      "switches": [],
+      "barriers": [
+        { "q": 0, "r": -1, "locked": true }
+      ],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "NE" }
+      ]
+    },
+    {
+      "scene_id": "scene_04",
+      "title": "双极对峙 · 平衡临界",
+      "difficulty_tier": "early",
+      "level_seed": "HX-04-4390",
+      "grid_radius": 2,
+      "par_moves": 2,
+      "mechanics": ["dual_magnet_conflict", "magnetic_pulse", "manual_slide"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": 0, "r": 0, "polarity": "IRON" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": -2, "r": 0, "polarity": "N", "active": true },
+        { "id": "M2", "q": 2, "r": 0, "polarity": "S", "active": true }
+      ],
+      "goals": [
+        { "q": 0, "r": 1, "requiredPolarity": "ANY" }
+      ],
+      "switches": [],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "SE" }
+      ]
+    },
+    {
+      "scene_id": "scene_05",
+      "title": "三核链推 · 边界约束",
+      "difficulty_tier": "mid",
+      "level_seed": "HX-05-4455",
+      "grid_radius": 2,
+      "par_moves": 3,
+      "mechanics": ["chain_push", "boundary_guard", "multi_core"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": 0, "r": 0, "polarity": "IRON" },
+        { "id": "C2", "q": 1, "r": 0, "polarity": "N" },
+        { "id": "C3", "q": 2, "r": 0, "polarity": "S" }
+      ],
+      "magnets": [],
+      "goals": [
+        { "q": -1, "r": 0, "requiredPolarity": "ANY" },
+        { "q": 1, "r": 0, "requiredPolarity": "N" },
+        { "q": 2, "r": 0, "requiredPolarity": "S" }
+      ],
+      "switches": [],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "W" }
+      ]
+    },
+    {
+      "scene_id": "scene_06",
+      "title": "反转压板 · 极性回溯",
+      "difficulty_tier": "mid",
+      "level_seed": "HX-06-4518",
+      "grid_radius": 2,
+      "par_moves": 3,
+      "mechanics": ["polarity_switch", "undo_snapshot", "magnetic_pulse"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": -1, "r": 0, "polarity": "N" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": 2, "r": 0, "polarity": "N", "active": true }
+      ],
+      "goals": [
+        { "q": 1, "r": 0, "requiredPolarity": "N" }
+      ],
+      "switches": [
+        { "id": "SW1", "q": 0, "r": 0, "targetMagnetId": "M1" }
+      ],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "pulse", "magnetId": "M1" }
+      ]
+    },
+    {
+      "scene_id": "scene_07",
+      "title": "回炉重铸 · 重置隔离",
+      "difficulty_tier": "mid",
+      "level_seed": "HX-07-4609",
+      "grid_radius": 3,
+      "par_moves": 3,
+      "mechanics": ["reset_isolation", "undo_stack", "barrier_routing"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": -2, "r": 1, "polarity": "IRON" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": 2, "r": -1, "polarity": "S", "active": true }
+      ],
+      "goals": [
+        { "q": 0, "r": 1, "requiredPolarity": "ANY" }
+      ],
+      "switches": [],
+      "barriers": [
+        { "q": -1, "r": 0, "locked": true },
+        { "q": 0, "r": 0, "locked": true }
+      ],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" }
+      ]
+    },
+    {
+      "scene_id": "scene_08",
+      "title": "高频连滑 · 压板队列",
+      "difficulty_tier": "advanced",
+      "level_seed": "HX-08-4712",
+      "grid_radius": 3,
+      "par_moves": 3,
+      "mechanics": ["rapid_input_queue", "polarity_switch", "magnetic_pulse"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": -1, "r": 0, "polarity": "S" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": 3, "r": 0, "polarity": "S", "active": true }
+      ],
+      "goals": [
+        { "q": 2, "r": 0, "requiredPolarity": "S" }
+      ],
+      "switches": [
+        { "id": "SW1", "q": 0, "r": 0, "targetMagnetId": "M1" }
+      ],
+      "barriers": [],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "pulse", "magnetId": "M1" }
+      ]
+    },
+    {
+      "scene_id": "scene_09",
+      "title": "精准标准步 · 三星评定",
+      "difficulty_tier": "advanced",
+      "level_seed": "HX-09-4826",
+      "grid_radius": 3,
+      "par_moves": 3,
+      "mechanics": ["star_rating_par", "barrier_routing", "manual_slide"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": -2, "r": 0, "polarity": "IRON" }
+      ],
+      "magnets": [],
+      "goals": [
+        { "q": 1, "r": 0, "requiredPolarity": "ANY" }
+      ],
+      "switches": [],
+      "barriers": [
+        { "q": 0, "r": -1, "locked": true },
+        { "q": 0, "r": 1, "locked": true }
+      ],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" }
+      ]
+    },
+    {
+      "scene_id": "scene_10",
+      "title": "终极磁阵 · 屏障与倍率",
+      "difficulty_tier": "expert",
+      "level_seed": "HX-10-4999",
+      "grid_radius": 3,
+      "par_moves": 4,
+      "mechanics": ["barrier_magnetic_collision", "polarity_combo_multiplier", "scene_transition"],
+      "viewport_default": { "width": 1280, "height": 720, "dpr": 1 },
+      "cores": [
+        { "id": "C1", "q": 0, "r": 0, "polarity": "IRON" },
+        { "id": "C2", "q": -2, "r": 1, "polarity": "N" }
+      ],
+      "magnets": [
+        { "id": "M1", "q": 2, "r": -2, "polarity": "S", "active": true },
+        { "id": "M2", "q": 1, "r": 1, "polarity": "N", "active": true }
+      ],
+      "goals": [
+        { "q": 0, "r": 1, "requiredPolarity": "ANY" },
+        { "q": -1, "r": 1, "requiredPolarity": "N" }
+      ],
+      "switches": [
+        { "id": "SW1", "q": -1, "r": 0, "targetMagnetId": "M2" }
+      ],
+      "barriers": [
+        { "q": 1, "r": -1, "locked": true }
+      ],
+      "expected_solution_moves": [
+        { "type": "move", "coreId": "C1", "dir": "SE" },
+        { "type": "move", "coreId": "C2", "dir": "E" }
+      ]
+    }
+  ]
+}
