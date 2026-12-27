@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:hexpulse:playtest-review-schema:1.0.0",
+  "title": "HexPulse B3 Casual Game Playtest Review Record Schema",
+  "description": "Strict schema validating structured player evaluations (12), UX & balance issues (15), and deterministic bug reproduction reports (12) anchored to build_version and scene_id.",
+  "type": "object",
+  "required": [
+    "record_id",
+    "record_type",
+    "build_version",
+    "scene_id",
+    "level_seed",
+    "timestamp_ms",
+    "persona",
+    "severity",
+    "fix_verified_in"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^(EVAL|ISS|BUG)-[0-9]{2}$"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": ["player_evaluation", "ux_balance_issue", "bug_repro"]
+    },
+    "build_version": {
+      "type": "string",
+      "enum": ["v1.0.0", "v1.1.0"]
+    },
+    "scene_id": {
+      "type": "string",
+      "pattern": "^scene_(0[1-9]|10)$"
+    },
+    "level_seed": {
+      "type": "string",
+      "pattern": "^HX-(0[1-9]|10)-[0-9]{4}$"
+    },
+    "timestamp_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "persona": {
+      "type": "string",
+      "enum": ["casual_light", "hardcore_puzzle", "mobile_touch", "first_day_novice"]
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "fix_verified_in": {
+      "type": "string",
+      "enum": ["v1.1.0"]
+    },
+    "session_duration_ms": {
+      "type": "integer",
+      "minimum": 1000
+    },
+    "scores": {
+      "type": "object",
+      "required": [
+        "onboarding_clarity",
+        "core_loop_satisfaction",
+        "controls_responsiveness",
+        "difficulty_pacing",
+        "visual_audio_feedback",
+        "replayability_value"
+      ],
+      "properties": {
+        "onboarding_clarity": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "core_loop_satisfaction": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "controls_responsiveness": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "difficulty_pacing": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "visual_audio_feedback": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "replayability_value": { "type": "integer", "minimum": 1, "maximum": 5 }
+      }
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "summary": { "type": "string", "minLength": 10 },
+    "anchored_remarks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["build_version", "scene_id", "timestamp_ms", "observation"],
+        "properties": {
+          "build_version": { "type": "string", "enum": ["v1.0.0", "v1.1.0"] },
+          "scene_id": { "type": "string", "pattern": "^scene_(0[1-9]|10)$" },
+          "timestamp_ms": { "type": "integer", "minimum": 0 },
+          "observation": { "type": "string", "minLength": 10 }
+        }
+      }
+    },
+    "recommendation": { "type": "string", "minLength": 5 },
+    "step_index": { "type": "integer", "minimum": 0 },
+    "category": { "type": "string", "minLength": 3 },
+    "title": { "type": "string", "minLength": 5 },
+    "root_cause": { "type": "string", "minLength": 10 },
+    "player_impact": { "type": "string", "minLength": 10 },
+    "quantitative_redesign": { "type": "string", "minLength": 10 },
+    "repro_steps": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "minLength": 5 }
+    },
+    "input_sequence": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "select_scene",
+              "move",
+              "pulse",
+              "undo",
+              "reset",
+              "trigger_win_frame_click",
+              "resize",
+              "canvas_click",
+              "load_storage",
+              "rapid_move_burst"
+            ]
+          }
+        }
+      }
+    },
+    "expected_state": { "type": "object" },
+    "actual_state": { "type": "object" },
+    "root_cause_code_ref": { "type": "string", "minLength": 5 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "record_type": { "const": "player_evaluation" } } },
+      "then": { "required": ["session_duration_ms", "scores", "overall_score", "summary", "anchored_remarks", "recommendation"] }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "ux_balance_issue" } } },
+      "then": { "required": ["step_index", "category", "title", "root_cause", "player_impact", "quantitative_redesign"] }
+    },
+    {
+      "if": { "properties": { "record_type": { "const": "bug_repro" } } },
+      "then": { "required": ["title", "category", "repro_steps", "input_sequence", "expected_state", "actual_state", "root_cause_code_ref"] }
+    }
+  ]
+}
