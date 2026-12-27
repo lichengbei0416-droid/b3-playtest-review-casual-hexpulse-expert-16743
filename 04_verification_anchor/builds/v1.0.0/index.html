@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexPulse 磁力六边工坊 · v1.0.0 (Baseline)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge badge-base">v1.0.0 Baseline</span>
+        <h1>HexPulse 磁力六边工坊</h1>
+      </div>
+      <div class="hud">
+        <div class="stat"><span>关卡</span><strong id="hud-scene">scene_01</strong></div>
+        <div class="stat"><span>种子</span><strong id="hud-seed">HX-01-4102</strong></div>
+        <div class="stat"><span>步数 / 标准</span><strong id="hud-moves">0 / 2</strong></div>
+        <div class="stat"><span>星级</span><strong id="hud-stars">☆☆☆</strong></div>
+        <div class="stat"><span>得分</span><strong id="hud-score">0</strong></div>
+        <div class="stat"><span>倍率</span><strong id="hud-mult">x1</strong></div>
+        <div class="stat"><span>状态</span><strong id="hud-status">playing</strong></div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel">
+        <h2>关卡场景（10 关）</h2>
+        <select id="scene-select" aria-label="选择关卡"></select>
+        <p id="scene-desc" class="muted"></p>
+
+        <h2>交互控制</h2>
+        <div class="controls-grid">
+          <button id="btn-nw" data-dir="NW">↖ NW</button>
+          <button id="btn-ne" data-dir="NE">↗ NE</button>
+          <button id="btn-w" data-dir="W">← W</button>
+          <button id="btn-e" data-dir="E">→ E</button>
+          <button id="btn-sw" data-dir="SW">↙ SW</button>
+          <button id="btn-se" data-dir="SE">↘ SE</button>
+        </div>
+        <div class="action-row">
+          <button id="btn-pulse" class="primary">触发磁脉冲 (Space)</button>
+        </div>
+        <div class="action-row two-col">
+          <button id="btn-undo">撤回 (Z)</button>
+          <button id="btn-reset">重置 (R)</button>
+        </div>
+        <div id="banner" class="banner" role="status">点击六边形磁核或使用方向按钮推进。</div>
+      </aside>
+
+      <section class="stage">
+        <canvas id="board" width="760" height="540" aria-label="HexPulse 棋盘"></canvas>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
