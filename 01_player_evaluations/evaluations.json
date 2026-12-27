@@ -1,0 +1,454 @@
+{
+  "dataset": "01_player_evaluations",
+  "game_title": "HexPulse 磁力六边工坊",
+  "total_records": 12,
+  "personas_covered": ["casual_light", "hardcore_puzzle", "mobile_touch", "first_day_novice"],
+  "scoring_scale": { "min": 1, "max": 5, "dimensions": [
+    "onboarding_clarity",
+    "core_loop_satisfaction",
+    "controls_responsiveness",
+    "difficulty_pacing",
+    "visual_audio_feedback",
+    "replayability_value"
+  ]},
+  "records": [
+    {
+      "record_id": "EVAL-01",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_01",
+      "level_seed": "HX-01-4102",
+      "timestamp_ms": 18400,
+      "persona": "first_day_novice",
+      "severity": "P2",
+      "session_duration_ms": 62000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 4,
+        "controls_responsiveness": 4,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 3.5,
+      "summary": "首关操作直观，但第 0 步误点撤回后步数变为 -1，令新手误以为存在负数奖励机制。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_01",
+          "timestamp_ms": 6200,
+          "observation": "首次进入棋盘时未标注六边形方向按钮与坐标轴的映射关系，玩家先试探性点了撤回键，结果顶部 HUD 步数从 0 变成 -1。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_01",
+          "timestamp_ms": 18400,
+          "observation": "将 C1 铁核连续向 E 推两格入槽后通关反馈清晰，但缺少下一步引导按钮。"
+        }
+      ],
+      "recommendation": "首关禁用空栈撤回并添加高对比方向箭头提示。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-02",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_02",
+      "level_seed": "HX-02-4187",
+      "timestamp_ms": 24150,
+      "persona": "casual_light",
+      "severity": "P0",
+      "session_duration_ms": 48000,
+      "scores": {
+        "onboarding_clarity": 4,
+        "core_loop_satisfaction": 4,
+        "controls_responsiveness": 3,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 4,
+        "replayability_value": 3
+      },
+      "overall_score": 3.67,
+      "summary": "单极脉冲一击入槽爽感强，但通关瞬间习惯性连点空格导致得分异常翻倍至 2000。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_02",
+          "timestamp_ms": 15300,
+          "observation": "触发 M1(N) 脉冲吸引 C1 落入 (1,0) 目标槽的瞬时反馈令人满意，适合碎片时间一局一分钟节奏。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_02",
+          "timestamp_ms": 24150,
+          "observation": "通关横幅弹出后下意识再按一次操作键，HUD 得分从 1000 跳至 2000，破坏排行榜公信力。"
+        }
+      ],
+      "recommendation": "结算瞬间锁定关卡输入直到显式切换下一关或重置。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-03",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_03",
+      "level_seed": "HX-03-4231",
+      "timestamp_ms": 39800,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "session_duration_ms": 84000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 2,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 3.0,
+      "summary": "竖屏 390x844 切换后画布点击命中明显左偏，移动端单手点选六边形几乎不可用。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_03",
+          "timestamp_ms": 21500,
+          "observation": "将窗口由横屏缩至 390x844 (dpr=2) 后，点击屏幕中央 (195,422) 处核心 C1 毫无响应，命中检测仍沿用 1280x720 原点。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_03",
+          "timestamp_ms": 39800,
+          "observation": "被迫改用侧栏方向按钮才完成 NE 斜向入槽，按钮高度在竖屏下略显拥挤。"
+        }
+      ],
+      "recommendation": "监听 resize 重新计算 hexSize 与棋盘中心原点，并将触控按钮最小热区提升至 44x44px。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-04",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_04",
+      "level_seed": "HX-04-4390",
+      "timestamp_ms": 51200,
+      "persona": "hardcore_puzzle",
+      "severity": "P0",
+      "session_duration_ms": 115000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 2,
+        "controls_responsiveness": 3,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 2,
+        "replayability_value": 2
+      },
+      "overall_score": 2.5,
+      "summary": "双磁极等距拉扯铁核的力学构思有趣，但直接触发死锁导致本局完全卡死，体验断崖式下跌。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_04",
+          "timestamp_ms": 33400,
+          "observation": "在 M1(-2,0,N) 与 M2(2,0,S) 夹击 C1(0,0,IRON) 时点击脉冲，预期合力抵消停驻，实际状态栏直接报 deadlocked 且无法继续移动。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_04",
+          "timestamp_ms": 51200,
+          "observation": "棋盘未绘制磁力线预览，玩家事前无法判断两个磁极会同时作用到同一格。"
+        }
+      ],
+      "recommendation": "以矢量合力求零替代循环迭代拉扯，并在悬停磁铁时叠加力场范围虚线。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-05",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_05",
+      "level_seed": "HX-05-4455",
+      "timestamp_ms": 46700,
+      "persona": "hardcore_puzzle",
+      "severity": "P1",
+      "session_duration_ms": 96000,
+      "scores": {
+        "onboarding_clarity": 4,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 4,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 3.33,
+      "summary": "三核链推机制有推箱子衍生深度，但贴边连推把尾部核心 C3 推出棋盘界外且无法收回。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_05",
+          "timestamp_ms": 28900,
+          "observation": "测试边界碰撞时从 (0,0) 向 E 推动三核链，C3 直接越界跑到 (3,0) 消失在六边形盘面外。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_05",
+          "timestamp_ms": 46700,
+          "observation": "仅靠红蓝底色区分 N/S 核心极性在连续多核排列时辨识度不足，容易看错目标槽要求。"
+        }
+      ],
+      "recommendation": "对整个链条末尾格执行原子越界校验，并为极性核心补充形状符号编码。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-06",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_06",
+      "level_seed": "HX-06-4518",
+      "timestamp_ms": 58900,
+      "persona": "casual_light",
+      "severity": "P1",
+      "session_duration_ms": 102000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 3,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 3,
+        "replayability_value": 4
+      },
+      "overall_score": 3.17,
+      "summary": "反转压板让解谜产生Aha时刻，但撤回后磁极状态不回滚，使试错成本莫名变高。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_06",
+          "timestamp_ms": 31200,
+          "observation": "把 C1 推上 SW1 压板后 M1 从 N 翻成 S，按下撤回键 C1 回到 (-1,0)，但 M1 依然保持 S 极，导致随后脉冲直接把核心吸错位置。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_06",
+          "timestamp_ms": 58900,
+          "observation": "压板仅标注 SW1，未标明它控制哪一座磁铁，多磁铁关卡需要盲猜连线关系。"
+        }
+      ],
+      "recommendation": "撤回快照深拷贝全量磁铁极性状态，并在压板表面显示目标磁铁编号。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-07",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_07",
+      "level_seed": "HX-07-4609",
+      "timestamp_ms": 67400,
+      "persona": "first_day_novice",
+      "severity": "P2",
+      "session_duration_ms": 110000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 4,
+        "controls_responsiveness": 3,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 3.17,
+      "summary": "进入 3 半径大盘后节奏过渡自然，但重置后误按撤回会瞬间退回重置前的残局。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_07",
+          "timestamp_ms": 44100,
+          "observation": "绕开锁定屏障尝试两次后点击重置，顺手按 Z 撤回却跳回了重置前的位置，让人怀疑重置按钮是否失效。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_07",
+          "timestamp_ms": 67400,
+          "observation": "盘面从 19 格扩至 37 格时标准步仅 3 步，前期探索空间充足。"
+        }
+      ],
+      "recommendation": "执行关卡重置时同步清空撤回栈，并在 HUD 显示当前可撤回步数。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-08",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_08",
+      "level_seed": "HX-08-4712",
+      "timestamp_ms": 73200,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "session_duration_ms": 124000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 2,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 2.83,
+      "summary": "熟练后连续快速点按 E 两下经过 SW1 压板，压板竟然完全没触发，节奏感被打断。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_08",
+          "timestamp_ms": 49500,
+          "observation": "在 30ms 间隔内连续发送两次向东滑移，核心从 (-1,0) 直接落到 (1,0)，跳过了 (0,0) 处的 SW1 压板判定，M1 极性未反转。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_08",
+          "timestamp_ms": 73200,
+          "observation": "放慢操作频率到每秒一步才正常触发，但对高频触控玩家极不友好。"
+        }
+      ],
+      "recommendation": "改用串行动作队列逐格执行路径上的机关检测，禁止合并跨格位移。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-09",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_09",
+      "level_seed": "HX-09-4826",
+      "timestamp_ms": 54600,
+      "persona": "hardcore_puzzle",
+      "severity": "P2",
+      "session_duration_ms": 92000,
+      "scores": {
+        "onboarding_clarity": 4,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 4,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 3,
+        "replayability_value": 2
+      },
+      "overall_score": 3.33,
+      "summary": "严格按 3 步标准步通关却只给 2 星，全三星成就党完全找不到理论 2 步解，挫败感极强。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_09",
+          "timestamp_ms": 54600,
+          "observation": "(-2,0) 到 (1,0) 曼哈顿最短距离就是 3 步，3/3 步完成仍判定 2 星，明显是三星阈值写成严格小于而非小于等于。"
+        }
+      ],
+      "recommendation": "修正三星判定公式为 moves <= parMoves，并在结算横幅明示三星达标步数。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-10",
+      "record_type": "player_evaluation",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "HX-10-4999",
+      "timestamp_ms": 88400,
+      "persona": "casual_light",
+      "severity": "P0",
+      "session_duration_ms": 145000,
+      "scores": {
+        "onboarding_clarity": 3,
+        "core_loop_satisfaction": 3,
+        "controls_responsiveness": 3,
+        "difficulty_pacing": 3,
+        "visual_audio_feedback": 3,
+        "replayability_value": 3
+      },
+      "overall_score": 3.0,
+      "summary": "终关磁脉冲直接把核心吸进锁定屏障格内，且切回第 3 关后 x3 倍率竟然还挂在状态栏上。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_10",
+          "timestamp_ms": 61800,
+          "observation": "点击 M1(2,-2,S) 脉冲，原本被 (1,-1) 屏障挡住的 C1(0,0) 竟直接重叠进屏障格内，逻辑穿模。"
+        },
+        {
+          "build_version": "v1.0.0",
+          "scene_id": "scene_10",
+          "timestamp_ms": 88400,
+          "observation": "踩中 SW1 获得 x3 极性连击倍率后切回 scene_03，HUD 倍率未清零，导致前关刷分失衡。"
+        }
+      ],
+      "recommendation": "磁脉冲射线逐格阻断屏障碰撞，且切关时强制重置所有关卡作用域增益状态。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-11",
+      "record_type": "player_evaluation",
+      "build_version": "v1.1.0",
+      "scene_id": "scene_04",
+      "level_seed": "HX-04-4390",
+      "timestamp_ms": 34200,
+      "persona": "mobile_touch",
+      "severity": "P3",
+      "session_duration_ms": 74000,
+      "scores": {
+        "onboarding_clarity": 4,
+        "core_loop_satisfaction": 5,
+        "controls_responsiveness": 5,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 5,
+        "replayability_value": 4
+      },
+      "overall_score": 4.5,
+      "summary": "v1.1.0 回归体验显著跃升：高对比 ▲N/▼S 符号一目了然，双磁极脉冲稳定平衡且竖屏点选零偏移。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.1.0",
+          "scene_id": "scene_04",
+          "timestamp_ms": 19200,
+          "observation": "新增的色盲高对比符号开关默认开启，移动端小屏下无需靠颜色就能瞬间区分 N/S/Fe 极性。"
+        },
+        {
+          "build_version": "v1.1.0",
+          "scene_id": "scene_04",
+          "timestamp_ms": 34200,
+          "observation": "双极脉冲后 C1 稳态停留原点，无死锁卡顿，随后 SE 一步入槽顺滑通关。"
+        }
+      ],
+      "recommendation": "后续可在移动端增加手势滑动映射，进一步减少拇指在按钮与棋盘间的移动距离。",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "EVAL-12",
+      "record_type": "player_evaluation",
+      "build_version": "v1.1.0",
+      "scene_id": "scene_10",
+      "level_seed": "HX-10-4999",
+      "timestamp_ms": 62500,
+      "persona": "first_day_novice",
+      "severity": "P3",
+      "session_duration_ms": 108000,
+      "scores": {
+        "onboarding_clarity": 4,
+        "core_loop_satisfaction": 5,
+        "controls_responsiveness": 5,
+        "difficulty_pacing": 4,
+        "visual_audio_feedback": 4,
+        "replayability_value": 5
+      },
+      "overall_score": 4.5,
+      "summary": "v1.1.0 终关体验完整可信：SW1⇄M2 指向标注消除了盲猜，屏障正确截断磁力线，且切关倍率彻底隔离。",
+      "anchored_remarks": [
+        {
+          "build_version": "v1.1.0",
+          "scene_id": "scene_10",
+          "timestamp_ms": 27600,
+          "observation": "压板直接显示 SW1⇄M2，新手也能在 5 秒内理解机关联动关系。"
+        },
+        {
+          "build_version": "v1.1.0",
+          "scene_id": "scene_10",
+          "timestamp_ms": 62500,
+          "observation": "触发 M1 脉冲时 C1 被屏障可靠拦在 (0,0)，按标准步完成 100% 稳定拿满三星，整体达到可上线发行水准。"
+        }
+      ],
+      "recommendation": "建议后续版本增加通关回放分享码与每日挑战随机种子模式以延长长线留存。",
+      "fix_verified_in": "v1.1.0"
+    }
+  ]
+}
