@@ -1,0 +1,401 @@
+{
+  "dataset": "03_bug_repros",
+  "game_title": "HexPulse 磁力六边工坊",
+  "total_records": 12,
+  "records": [
+    {
+      "record_id": "BUG-01",
+      "record_type": "bug_repro",
+      "title": "双异极磁铁等距同时拉扯同一铁核触发死锁循环",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_04",
+      "level_seed": "HX-04-4390",
+      "timestamp_ms": 33400,
+      "persona": "hardcore_puzzle",
+      "severity": "P0",
+      "category": "physics_deadlock",
+      "repro_steps": [
+        "加载 v1.0.0 并切换至 scene_04（种子 HX-04-4390），确认 M1(-2,0,N) 与 M2(2,0,S) 分别位于铁核 C1(0,0,IRON) 左右等距位置。",
+        "点击触发磁脉冲按钮（或按 Space）对 M1 执行脉冲吸引。",
+        "观察棋盘状态栏及引擎输出：v1.0.0 进入 64 轮拉扯振荡并触发 loopGuardTripped=true，状态变为 deadlocked，无法继续操作。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_04" },
+        { "type": "pulse", "magnetId": "M1" }
+      ],
+      "expected_state": {
+        "status": "playing",
+        "loopGuardTripped": false,
+        "core_C1": { "q": 0, "r": 0 }
+      },
+      "actual_state": {
+        "status": "deadlocked",
+        "loopGuardTripped": true,
+        "core_C1": { "q": 0, "r": 0 }
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'pulse' (oscillation loop hits 64-tick guard and sets status='deadlocked')",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-02",
+      "record_type": "bug_repro",
+      "title": "第 0 步空栈连续撤回导致步数计数器下溢为负数",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_01",
+      "level_seed": "HX-01-4102",
+      "timestamp_ms": 6200,
+      "persona": "first_day_novice",
+      "severity": "P1",
+      "category": "state_underflow",
+      "repro_steps": [
+        "加载 v1.0.0 进入首关 scene_01（种子 HX-01-4102），此时 moves=0 且 undoStack 为空。",
+        "不执行任何移动，直接点击“撤回 (Z)”按钮一次。",
+        "观察顶部 HUD 步数计数：v1.0.0 显示为 -1 / 2（步数下溢）。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_01" },
+        { "type": "undo" }
+      ],
+      "expected_state": {
+        "moves": 0,
+        "undoStackLength": 0
+      },
+      "actual_state": {
+        "moves": -1,
+        "undoStackLength": 0
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'undo' (decrements this.moves even when undoStack.length === 0)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-03",
+      "record_type": "bug_repro",
+      "title": "通关过场动画帧内连点触发双结算与双倍加分",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_02",
+      "level_seed": "HX-02-4187",
+      "timestamp_ms": 24150,
+      "persona": "casual_light",
+      "severity": "P0",
+      "category": "double_settlement",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_02（种子 HX-02-4187），触发 M1 脉冲将 C1 拉入 (1,0) 目标槽进入通关过场帧（inWinTransition=true）。",
+        "在过场帧未切关前再次触发操作（trigger_win_frame_click）。",
+        "观察结算字段：clearedCount 异常变为 2，score 变为 2000。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_02" },
+        { "type": "pulse", "magnetId": "M1" },
+        { "type": "trigger_win_frame_click" }
+      ],
+      "expected_state": {
+        "status": "won",
+        "clearedCount": 1,
+        "score": 1000
+      },
+      "actual_state": {
+        "status": "won",
+        "clearedCount": 2,
+        "score": 2000
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'trigger_win_frame_click' & _checkWin() (missing idempotent clearedLocked guard)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-04",
+      "record_type": "bug_repro",
+      "title": "视口缩放至移动端尺寸后未重算原点导致点击坐标偏移失灵",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_03",
+      "level_seed": "HX-03-4231",
+      "timestamp_ms": 21500,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "category": "viewport_hit_offset",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_03（默认桌面视口 1280x720, dpr=1）。",
+        "将浏览器视口缩放至移动端竖屏 390x844 (dpr=2)。",
+        "点击新视口棋盘几何中心坐标 (195, 422)，观察命中结果：v1.0.0 因仍使用 (640,360) 旧原点导致 lastHitHex=null 脱靶。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_03" },
+        { "type": "resize", "width": 390, "height": 844, "dpr": 2 },
+        { "type": "canvas_click", "clientX": 195, "clientY": 422 }
+      ],
+      "expected_state": {
+        "lastHitHex": { "q": 0, "r": 0 }
+      },
+      "actual_state": {
+        "lastHitHex": null
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'resize' (updates width/height without recomputing originX/originY/hexSize)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-05",
+      "record_type": "bug_repro",
+      "title": "localStorage 存档 JSON 损坏导致启动解析异常崩溃",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_01",
+      "level_seed": "HX-01-4102",
+      "timestamp_ms": 1200,
+      "persona": "casual_light",
+      "severity": "P0",
+      "category": "storage_corruption",
+      "repro_steps": [
+        "向本地存档注入截断的损坏 JSON 字符串 '{corrupted_save: true'。",
+        "触发引擎存档加载流程 load_storage。",
+        "观察启动状态：v1.0.0 触发 SyntaxError 并将 bootStatus 置为 crashed，未降级恢复默认档案。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_01" },
+        { "type": "load_storage", "rawJson": "{corrupted_save: true" }
+      ],
+      "expected_state": {
+        "bootStatus": "recovered_default",
+        "lastError": null
+      },
+      "actual_state": {
+        "bootStatus": "crashed",
+        "lastError": "SyntaxError"
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'load_storage' (sets bootStatus='crashed' without fallback profile recovery)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-06",
+      "record_type": "bug_repro",
+      "title": "三核链推贴边时仅校验首格导致尾部核心 C3 越界飞出棋盘",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_05",
+      "level_seed": "HX-05-4455",
+      "timestamp_ms": 28900,
+      "persona": "hardcore_puzzle",
+      "severity": "P1",
+      "category": "chain_push_oob",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_05（半径 R=2，三个连续核心位于 C1(0,0)、C2(1,0)、C3(2,0)）。",
+        "选择 C1 并向东 (E) 推挤整条三核链。",
+        "观察棋盘与状态：C3 被推出边界至 (3,0)，outOfBoundsCount=1。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_05" },
+        { "type": "move", "coreId": "C1", "dir": "E" }
+      ],
+      "expected_state": {
+        "outOfBoundsCount": 0,
+        "core_C3": { "q": 2, "r": 0 }
+      },
+      "actual_state": {
+        "outOfBoundsCount": 1,
+        "core_C3": { "q": 3, "r": 0 }
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'move' (checks isInsideHexGrid only on firstNextQ/R, omitting chain tail)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-07",
+      "record_type": "bug_repro",
+      "title": "踩踏极性反转压板后撤回未能恢复目标磁铁原始极性",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_06",
+      "level_seed": "HX-06-4518",
+      "timestamp_ms": 31200,
+      "persona": "casual_light",
+      "severity": "P1",
+      "category": "undo_state_desync",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_06（初始 M1 极性为 N，C1 在 (-1,0)，压板 SW1 在 (0,0)）。",
+        "将 C1 向东 (E) 移至 (0,0) 触发 SW1，M1 极性翻转为 S。",
+        "点击撤回 (undo)：C1 退回 (-1,0)，但 M1 仍错误保持 S 极而非还原为 N 极。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_06" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "undo" }
+      ],
+      "expected_state": {
+        "core_C1": { "q": -1, "r": 0 },
+        "magnet_M1_polarity": "N"
+      },
+      "actual_state": {
+        "core_C1": { "q": -1, "r": 0 },
+        "magnet_M1_polarity": "S"
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:_pushUndo() (omits deep clone of magnets[] polarity state)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-08",
+      "record_type": "bug_repro",
+      "title": "关卡重置未清空撤回栈导致重置后仍可撤回至旧状态",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_07",
+      "level_seed": "HX-07-4609",
+      "timestamp_ms": 44100,
+      "persona": "first_day_novice",
+      "severity": "P2",
+      "category": "reset_stack_leak",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_07（C1 初始在 (-2,1)），向东 (E) 连续移动两步到 (0,1)（或移动一步后重置）。",
+        "执行移动一步至 (-1,1) 再移一步回 (-2,1) 压入 2 条撤回快照，随后点击重置 (reset)。",
+        "观察 undoStackLength 仍为 2，继续点击 undo 导致 C1 闪现至重置前坐标 (-1,1)。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_07" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "W" },
+        { "type": "reset" },
+        { "type": "undo" }
+      ],
+      "expected_state": {
+        "undoStackLength": 0,
+        "core_C1": { "q": -2, "r": 1 }
+      },
+      "actual_state": {
+        "undoStackLength": 1,
+        "core_C1": { "q": -1, "r": 1 }
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'reset' (does not clear this.undoStack)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-09",
+      "record_type": "bug_repro",
+      "title": "30ms 高频连滑合并位移向量导致跳过中间 SW1 压板判定",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_08",
+      "level_seed": "HX-08-4712",
+      "timestamp_ms": 49500,
+      "persona": "mobile_touch",
+      "severity": "P1",
+      "category": "input_coalescing_skip",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_08（C1 在 (-1,0)，压板 SW1 在 (0,0)，目标磁铁 M1 初始极性 S）。",
+        "以 dt_ms=30 高频连续发送两步向东 (E) 移动（rapid_move_burst）。",
+        "观察结果：C1 直接跳至 (1,0)，switchTriggeredCount=0，M1 极性未反转为 N。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_08" },
+        {
+          "type": "rapid_move_burst",
+          "dt_ms": 30,
+          "moves": [
+            { "type": "move", "coreId": "C1", "dir": "E" },
+            { "type": "move", "coreId": "C1", "dir": "E" }
+          ]
+        }
+      ],
+      "expected_state": {
+        "core_C1": { "q": 1, "r": 0 },
+        "switchTriggeredCount": 1,
+        "magnet_M1_polarity": "N"
+      },
+      "actual_state": {
+        "core_C1": { "q": 1, "r": 0 },
+        "switchTriggeredCount": 0,
+        "magnet_M1_polarity": "S"
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'rapid_move_burst' (coalesces vectors when dt_ms < 50, skipping intermediate hex switch)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-10",
+      "record_type": "bug_repro",
+      "title": "严格等于标准步 par_moves 通关被误判为 2 星而非 3 星",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_09",
+      "level_seed": "HX-09-4826",
+      "timestamp_ms": 54600,
+      "persona": "hardcore_puzzle",
+      "severity": "P2",
+      "category": "scoring_off_by_one",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_09（par_moves=3，C1 位于 (-2,0)，目标槽位于 (1,0)）。",
+        "以理论最短路径连续向东 (E) 移动 3 步入槽通关。",
+        "检查结算星级：moves=3 等于 parMoves=3，但 v1.0.0 仅授予 2 星。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_09" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" },
+        { "type": "move", "coreId": "C1", "dir": "E" }
+      ],
+      "expected_state": {
+        "status": "won",
+        "moves": 3,
+        "stars": 3
+      },
+      "actual_state": {
+        "status": "won",
+        "moves": 3,
+        "stars": 2
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:_checkWin() (uses this.moves < this.parMoves instead of <=)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-11",
+      "record_type": "bug_repro",
+      "title": "磁脉冲斜向吸引忽略锁定屏障碰撞导致核心穿模落入屏障格",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "HX-10-4999",
+      "timestamp_ms": 61800,
+      "persona": "hardcore_puzzle",
+      "severity": "P0",
+      "category": "barrier_collision_breach",
+      "repro_steps": [
+        "加载 v1.0.0 进入终关 scene_10（C1 在 (0,0)，锁定屏障在 (1,-1)，磁铁 M1 在 (2,-2)）。",
+        "对 M1 执行脉冲吸引（pulse）。",
+        "观察结果：C1 穿模进入 (1,-1) 锁定屏障格，barrierBreached=true。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_10" },
+        { "type": "pulse", "magnetId": "M1" }
+      ],
+      "expected_state": {
+        "barrierBreached": false,
+        "core_C1": { "q": 0, "r": 0 }
+      },
+      "actual_state": {
+        "barrierBreached": true,
+        "core_C1": { "q": 1, "r": -1 }
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:case 'pulse' (omits hasBarrierAt raycast and destination check)",
+      "fix_verified_in": "v1.1.0"
+    },
+    {
+      "record_id": "BUG-12",
+      "record_type": "bug_repro",
+      "title": "终关激活 x3 极性连击倍率后切回第 3 关发生跨关倍率状态泄露",
+      "build_version": "v1.0.0",
+      "scene_id": "scene_10",
+      "level_seed": "HX-10-4999",
+      "timestamp_ms": 88400,
+      "persona": "casual_light",
+      "severity": "P2",
+      "category": "cross_scene_state_leak",
+      "repro_steps": [
+        "加载 v1.0.0 进入 scene_10，将 C1 向西 (W) 移至 (-1,0) 触发 SW1 压板，使 bonusMultiplier 升至 3。",
+        "直接通过关卡选择器切换回 scene_03（select_scene）。",
+        "检查 scene_03 状态：bonusMultiplier 仍残留为 3 而非重置为 1。"
+      ],
+      "input_sequence": [
+        { "type": "select_scene", "sceneId": "scene_10" },
+        { "type": "move", "coreId": "C1", "dir": "W" },
+        { "type": "select_scene", "sceneId": "scene_03" }
+      ],
+      "expected_state": {
+        "sceneId": "scene_03",
+        "bonusMultiplier": 1
+      },
+      "actual_state": {
+        "sceneId": "scene_03",
+        "bonusMultiplier": 3
+      },
+      "root_cause_code_ref": "builds/v1.0.0/engine.js:selectScene() (fails to reset this.bonusMultiplier = 1)",
+      "fix_verified_in": "v1.1.0"
+    }
+  ]
+}
